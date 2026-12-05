@@ -1,0 +1,13 @@
+.  .  .  .  P2 B  2  B  .  .  .  .  .
+.  B  .  B  .  B  B  B  .  B  .  B  .
+.  B  .  B  .  .  S  .  .  B  .  B  .
+.  B  .  B  .  B  .  B  .  B  .  B  .
+.  .  .  .  .  B  .  B  .  .  .  .  .
+S  .  B  B  .  .  .  .  .  B  B  .  S
+.  .  .  .  .  B  S  B  .  .  .  .  .
+S  .  B  B  .  .  .  .  .  B  B  .  S
+.  .  .  .  .  B  .  B  .  .  .  .  .
+.  B  .  B  .  B  .  B  .  B  .  B  .
+.  B  .  B  .  .  S  .  .  B  .  B  .
+.  B  .  B  .  B  B  B  .  B  .  B  .
+.  .  .  .  .  B  1  B  P1 .  .  .  .
