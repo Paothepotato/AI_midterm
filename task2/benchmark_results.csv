@@ -1,17 +1,17 @@
 Algorithm,Scenario,Depth,Avg_Time_ms,Total_Nodes_Explored,Win_Rate
-Minimax,Endgame (5x5),2,4.545,7812,0.50
-Alpha-Beta,Endgame (5x5),2,0.473,662,0.50
-Heuristic Minimax,Endgame (5x5),2,8.657,8862,0.50
-Heuristic Alpha-Beta,Endgame (5x5),2,0.831,832,0.50
-Minimax,Endgame (5x5),3,152.457,268170,0.50
-Alpha-Beta,Endgame (5x5),3,2.448,3390,0.50
-Heuristic Minimax,Endgame (5x5),3,267.485,268170,0.50
-Heuristic Alpha-Beta,Endgame (5x5),3,3.344,3390,0.50
-Alpha-Beta,Endgame (5x5),4,10.987,15696,0.50
-Heuristic Minimax,Endgame (5x5),4,10645.274,9435594,0.50
-Heuristic Alpha-Beta,Endgame (5x5),4,16.525,15696,0.50
-Heuristic Minimax,Full-Game (13x13),2,12.266,76188,0.50
-Heuristic Alpha-Beta,Full-Game (13x13),2,1.485,8552,0.50
-Heuristic Minimax,Full-Game (13x13),3,419.988,2688924,0.50
-Heuristic Alpha-Beta,Full-Game (13x13),3,9.540,54118,0.50
-Heuristic Alpha-Beta,Full-Game (13x13),4,75.913,434820,0.50
+Minimax,Endgame (5x5),2,6.653,20244,1.00
+Alpha-Beta,Endgame (5x5),2,0.822,1899,1.00
+Heuristic Minimax,Endgame (5x5),2,17.317,7379,0.50
+Heuristic Alpha-Beta,Endgame (5x5),2,1.449,675,0.50
+Minimax,Endgame (5x5),3,237.738,710338,1.00
+Alpha-Beta,Endgame (5x5),3,6.467,11904,1.00
+Heuristic Minimax,Endgame (5x5),3,650.408,258310,0.50
+Heuristic Alpha-Beta,Endgame (5x5),3,9.695,4006,0.50
+Heuristic Minimax,Full-Game (13x13),2,41.597,44037,0.50
+Heuristic Alpha-Beta,Full-Game (13x13),2,4.026,9224,0.50
+Heuristic Minimax,Full-Game (13x13),3,735.869,1503233,0.50
+Heuristic Alpha-Beta,Full-Game (13x13),3,20.141,37160,0.50
+Heuristic Minimax,Obstacle (13x13),2,30.207,44557,0.50
+Heuristic Alpha-Beta,Obstacle (13x13),2,3.410,7488,0.50
+Heuristic Minimax,Obstacle (13x13),3,879.362,1509491,0.50
+Heuristic Alpha-Beta,Obstacle (13x13),3,46.439,50428,0.50
