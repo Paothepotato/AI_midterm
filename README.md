@@ -1,48 +1,97 @@
-# AI Midterm — Constraint Solvers and Search Agents
+# Báo Cáo Cuối Kỳ Trí Tuệ Nhân Tạo (AI Final Project)
 
-Python implementations for constraint-satisfaction problems and adversarial game search. The project includes N-Queens (Task 1), Tank Battle AI (Task 2), and Kakuro (Task 3).
+Tổng hợp 3 bài toán Trí tuệ nhân tạo sử dụng Python, bao gồm giải bài toán thỏa mãn ràng buộc (CSP/SAT) và tìm kiếm đối kháng (Adversarial Search):
+- **Task 1 — N-Queens**: Giải bài toán N-Queens bằng SAT (Glucose3) và tìm kiếm cục bộ Minimum-Conflicts (`random` & `max_conflict`).
+- **Task 2 — Tank Battle AI (Battle City NES Style)**: Tìm kiếm đối kháng với Minimax, Alpha-Beta Pruning và Heuristic.
+- **Task 3 — Kakuro**: Giải câu đố Kakuro bằng lan truyền ràng buộc (Constraint Propagation), lọc miền giá trị, quay lui (Backtracking) và trực quan hóa bằng Pygame.
 
-**Branch:** [`CK`](https://github.com/Paothepotato/AI_midterm/tree/CK)  
-**Language:** Python 100%
+---
 
-## Requirements and environment
+## 1. Yêu cầu hệ thống & Cài đặt
 
-- Python 3.8 or later
-- Pygame
-- NumPy
-- SciPy
-- `python-sat`
-- Matplotlib
+### Yêu cầu
+- **Python**: 3.8 trở lên (khuyến nghị Python 3.10+)
+- **Thư viện**: `pygame`, `numpy`, `scipy`, `matplotlib`, `python-sat` (đã liệt kê trong `requirements.txt`)
 
-Install dependencies:
+### Cài đặt môi trường và thư viện
+
+1. *(Khuyến nghị)* Tạo và kích hoạt môi trường ảo:
 
 ```bash
-python -m pip install pygame numpy scipy python-sat matplotlib
+python -m venv .venv
+# Windows (PowerShell):
+.venv\Scripts\Activate.ps1
+# Linux / macOS:
+source .venv/bin/activate
 ```
 
-The committed benchmark environment files record Windows 10 (`10.0.19045-SP0`), Python 3.14.7, and an Intel64 Family 6 Model 140 processor. Timing results depend on hardware and runtime environment; use them as reference measurements, not guaranteed performance.
-
-## Task 1 — N-Queens
-
-Solves N-Queens using a SAT encoding with Glucose3 and two minimum-conflicts search strategies: `random` and `max_conflict`.
-
-Solve a board:
+2. Cài đặt toàn bộ thư viện từ `requirements.txt`:
 
 ```bash
+pip install -r requirements.txt
+```
+
+> **Ghi chú môi trường benchmark:** Các file kết quả benchmark có sẵn trong repo được ghi nhận trên Windows 10 (`10.0.19045-SP0`), Python 3.14.7, CPU Intel64 Family 6 Model 140. Thời gian chạy thực tế phụ thuộc vào phần cứng và môi trường chạy.
+
+---
+
+## 2. Cấu trúc thư mục dự án
+
+```text
+BaoCaoCKAI/
+├── README.md
+├── requirements.txt
+├── task1/                         # Task 1: N-Queens (SAT & Min-Conflicts)
+│   ├── nqueens.py                 # Bộ giải SAT (Glucose3) và Min-Conflicts
+│   ├── run.py                     # Giao diện dòng lệnh (CLI)
+│   ├── experiments.py             # Chạy benchmark và xuất CSV
+│   ├── test_solvers.py            # Unit tests cho Task 1
+│   └── results/                   # Kết quả benchmark (.csv) và thông tin môi trường
+├── task2/                         # Task 2: Tank Battle AI (Adversarial Search)
+│   ├── main.py                    # Chạy game đối kháng AI với giao diện Pygame
+│   ├── benchmark.py               # Chạy benchmark so sánh thuật toán (headless)
+│   ├── agents/                    # Minimax, Alpha-Beta, Heuristic, Loader
+│   ├── core/                      # Game engine, trạng thái, thực thể, luật chơi
+│   ├── maps/                      # Bản đồ (default_13x13.txt, obstacle_13x13.txt, endgame_5x5.txt)
+│   ├── ui/                        # Pygame renderer và sprites
+│   ├── tests/                     # Unit tests cho Task 2
+│   └── benchmark_results.csv      # Kết quả benchmark đã ghi nhận
+└── task3/                         # Task 3: Kakuro (CSP & Pygame Visualizer)
+    ├── kakuro.py                  # Mô hình bài toán và bộ giải ràng buộc
+    ├── run.py                     # Giao diện dòng lệnh (CLI)
+    ├── experiments.py             # Chạy benchmark Kakuro
+    ├── ui.py                      # Trình trực quan hóa Pygame
+    ├── test_solvers.py            # Unit tests cho Task 3
+    ├── data/                      # Dữ liệu bảng Kakuro (.json) và ảnh tham chiếu
+    └── results/                   # Lời giải (.json), ảnh preview và benchmark (.csv)
+```
+
+---
+
+## 3. Hướng dẫn chạy từng Task
+
+### Task 1 — N-Queens
+
+Giải bài toán N-Queens với 3 phương pháp:
+- `sat`: Mã hóa SAT và giải bằng Glucose3
+- `random`: Tìm kiếm Minimum-Conflicts chọn ngẫu nhiên
+- `max_conflict`: Tìm kiếm Minimum-Conflicts ưu tiên quân hậu xung đột nhiều nhất
+
+```bash
+# Giải N-Queens (N=8) bằng từng phương pháp
 python task1/run.py queens 8 --method sat
 python task1/run.py queens 8 --method random --seed 0
 python task1/run.py queens 8 --method max_conflict --seed 0
 ```
 
-Run the benchmark (results are written under `task1/results/`):
+Chạy benchmark và xuất kết quả CSV vào `task1/results/`:
 
 ```bash
 python task1/run.py benchmark --ns 4 8 16 32 --trials 10 --max-steps 3000
 ```
 
-### N-Queens benchmark summary
-
-Existing results in `task1/results/nqueens_summary.csv` report 10 trials per size and strategy. Mean steps and elapsed time below include all trials, including unsuccessful trials.
+#### Tóm tắt kết quả benchmark N-Queens (`task1/results/nqueens_summary.csv`)
+Thực hiện 10 lần thử (trials) cho mỗi kích thước và chiến lược (số bước và thời gian trung bình tính trên tất cả các lần thử):
 
 | N | Strategy | Success rate | Mean steps | Mean time (s) |
 |---:|---|---:|---:|---:|
@@ -55,35 +104,53 @@ Existing results in `task1/results/nqueens_summary.csv` report 10 trials per siz
 | 32 | Random | 100% | 89.8 | 0.034625 |
 | 32 | Max-conflict | 100% | 73.5 | 0.028414 |
 
-## Task 2 — Tank Battle AI
+---
 
-A Pygame Tank Battle game with built-in Minimax, Alpha-Beta, Heuristic Minimax, and Heuristic Alpha-Beta agents. The game supports configurable maps, search depth, health, and match length. Run commands from the repository root:
+### Task 2 — Tank Battle AI (Battle City NES Style)
+
+Hỗ trợ 4 thuật toán AI tích hợp sẵn: `minimax`, `alphabeta`, `heuristic_minimax`, `heuristic_alphabeta`. Xem toàn bộ tùy chọn bằng `python task2/main.py --help`.
 
 ```bash
-# Launch the game with the default 13x13 map and default agents
+# Chạy mặc định trên bản đồ 13x13
 python task2/main.py
 
-# Choose agents, map, and search depth
-python task2/main.py \
-  --map task2/maps/default_13x13.txt \
-  --p1 heuristic_alphabeta \
-  --p2 heuristic_minimax \
-  --depth 3
+# Chọn thuật toán đối kháng cho P1 và P2
+python task2/main.py --p1 heuristic_alphabeta --p2 heuristic_minimax --depth 3
 
-# Use the 5x5 endgame map
-python task2/main.py --map task2/maps/endgame_5x5.txt --depth 2
+# Chọn bản đồ khác (endgame 5x5 hoặc bản đồ có vật cản 13x13)
+python task2/main.py --map task2/maps/endgame_5x5.txt --p1 minimax --p2 alphabeta --depth 3
+python task2/main.py --map task2/maps/obstacle_13x13.txt --p1 heuristic_alphabeta --p2 alphabeta
+
+# Tùy chỉnh HP, số chu kỳ tối đa và mở ở chế độ tạm dừng
+python task2/main.py --tank-hp 3 --base-hp 2 --max-cycles 100 --paused
 ```
 
-Available built-in agent names are `minimax`, `alphabeta`, `heuristic_minimax`, and `heuristic_alphabeta`. For the complete set of options, run `python task2/main.py --help`. The interface supports pausing/stepping, stepping backward and forward through match history, resetting, and changing simulation speed.
+Nạp agent từ file Python bên ngoài (nếu có):
 
-Run the headless benchmark from the Task 2 directory:
+```bash
+python task2/main.py --p1-file path/to/agent1.py --p1-class MyAgent1 --p2-file path/to/agent2.py
+```
+
+**Phím điều khiển trong giao diện Tank Battle (Task 2):**
+
+| Phím / Thao tác | Chức năng |
+|---|---|
+| `Space` | Chạy / Tạm dừng (Play / Pause) |
+| `Left / Right Arrow` | Tua lùi / Tiến từng bước trong lịch sử trận đấu |
+| `R` | Đặt lại trận đấu (Reset) |
+| `1` / `2` / `3` | Chọn tốc độ mô phỏng |
+| Sidebar controls | Thay đổi thuật toán AI trực tiếp trên giao diện |
+
+Chạy benchmark so sánh hiệu năng các thuật toán (chạy từ thư mục `task2/` hoặc từ thư mục gốc):
 
 ```bash
 cd task2
 python benchmark.py --depths 2 3 4 --output benchmark_results.csv
+cd ..
 ```
 
-The benchmark compares agents against a Heuristic Alpha-Beta opponent on 5x5 endgame and 13x13 full-game scenarios. Existing data in `task2/benchmark_results.csv` includes these representative results:
+#### Tóm tắt kết quả benchmark Tank Battle (`task2/benchmark_results.csv`)
+So sánh các thuật toán đối đầu với `Heuristic Alpha-Beta` trên bản đồ `endgame 5x5` và `full-game 13x13` (mỗi dòng là 1 trận đấu; `0.50` biểu thị kết quả hòa; Minimax ở depth 4 được bỏ qua mặc định do thời gian chạy lâu):
 
 | Scenario | Algorithm | Depth | Avg. time (ms) | Nodes explored | Recorded win rate |
 |---|---|---:|---:|---:|---:|
@@ -93,18 +160,18 @@ The benchmark compares agents against a Heuristic Alpha-Beta opponent on 5x5 end
 | Full-Game (13x13) | Heuristic Minimax | 3 | 419.988 | 2,688,924 | 0.50 |
 | Full-Game (13x13) | Heuristic Alpha-Beta | 3 | 9.540 | 54,118 | 0.50 |
 
-These figures are from the committed benchmark CSV. Each recorded row represents a single match; the `0.50` value denotes a draw in this benchmark's win-rate encoding and should not be interpreted as a statistically established win rate. Minimax at depth 4 is omitted from the existing benchmark data by default because it can be slow.
+---
 
-## Task 3 — Kakuro
+### Task 3 — Kakuro
 
-Solves Kakuro puzzles using run constraints, domain filtering/constraint propagation, backtracking, and search heuristics. The available boards are `small` and `large`.
+Giải bảng Kakuro qua dòng lệnh (hỗ trợ `small` và `large`):
 
 ```bash
 python task3/run.py kakuro --board small
 python task3/run.py kakuro --board large
 ```
 
-Launch the interactive Pygame visualizer:
+Mở trình trực quan hóa tương tác bằng Pygame:
 
 ```bash
 python task3/run.py ui --board small
@@ -112,15 +179,25 @@ python task3/run.py ui --board large
 python task3/run.py ui --board backtrack_demo
 ```
 
-Run benchmarks (default: 10 trials):
+**Phím điều khiển trong giao diện Kakuro (Task 3):**
+
+| Phím | Chức năng |
+|---|---|
+| `Right Arrow` | Bước tìm kiếm tiếp theo |
+| `Space` | Chạy / Tạm dừng (Play / Pause) |
+| `R` | Đặt lại bảng (Reset) |
+| `Tab` | Chuyển đổi bảng câu đố |
+| `+` / `-` | Tăng / Giảm tốc độ |
+| `Escape` | Đóng trình trực quan hóa |
+
+Chạy benchmark Kakuro (xuất kết quả vào `task3/results/`):
 
 ```bash
 python task3/run.py benchmark --trials 10
 ```
 
-### Kakuro benchmark summary
-
-The committed `task3/results/kakuro.csv` contains 10 trials per board and heuristic setting. All recorded solutions are valid; each small-board run explored 1 node and each large-board run explored 384 nodes. Approximate mean elapsed times from those trials:
+#### Tóm tắt kết quả benchmark Kakuro (`task3/results/kakuro.csv`)
+Thực hiện 10 lần thử cho mỗi bảng và chế độ heuristic (lưu ý cache được làm ấm sau lần chạy đầu tiên):
 
 | Board | Heuristics | Success | Nodes | Mean time (s) |
 |---|---|---:|---:|---:|
@@ -129,72 +206,21 @@ The committed `task3/results/kakuro.csv` contains 10 trials per board and heuris
 | Large | Off | 10/10 | 384 | 0.51296 |
 | Large | On | 10/10 | 384 | 0.51813 |
 
-The Kakuro CSV notes that its cache is warm after the first trial; timings can vary accordingly. Benchmark rows are available in full in `task3/results/kakuro.csv`.
+---
 
-## Interactive controls
+## 4. Chạy kiểm thử (Unit Tests)
 
-### Kakuro visualizer
-
-| Key | Action |
-|---|---|
-| Right Arrow | Advance to the next search step |
-| Space | Play or pause |
-| R | Reset the board |
-| Tab | Switch puzzle |
-| `+` / `-` | Change playback speed |
-| Escape | Close the visualizer |
-
-### Tank Battle interface
-
-| Input | Action |
-|---|---|
-| Space | Play or pause |
-| Left / Right Arrow | Step backward / forward through history |
-| R | Reset the match |
-| 1 / 2 / 3 | Set playback speed |
-| Sidebar controls | Change the selected built-in agent |
-
-## Repository structure
-
-```text
-.
-├── task1/
-│   ├── nqueens.py                 # SAT and minimum-conflicts solvers
-│   ├── run.py                     # Command-line interface
-│   ├── experiments.py             # N-Queens benchmarks
-│   ├── test_solvers.py            # Solver tests
-│   └── results/                   # Benchmark CSVs and environment details
-├── task2/
-│   ├── agents/                    # Minimax and Alpha-Beta agents
-│   ├── core/                      # Game state, entities, rules, and engine
-│   ├── maps/                      # Default, obstacle, and endgame maps
-│   ├── tests/                     # Game engine tests
-│   ├── ui/                        # Pygame renderer
-│   ├── benchmark.py               # Headless agent benchmarks
-│   ├── benchmark_results.csv      # Recorded benchmark results
-│   └── main.py                    # Game entry point
-└── task3/
-    ├── data/                      # Kakuro puzzle definitions and references
-    ├── results/                   # Solutions, previews, and benchmark CSVs
-    ├── kakuro.py                  # Puzzle model and constraint solver
-    ├── run.py                     # Command-line interface
-    ├── experiments.py             # Kakuro benchmarks
-    ├── test_solvers.py            # Solver tests
-    └── ui.py                      # Pygame visualizer
-```
-
-## Running tests
-
-Run Task 1 and Task 3 test scripts from the repository root:
+Chạy kiểm thử cho từng task để xác nhận mọi thành phần hoạt động đúng:
 
 ```bash
+# Task 1 (từ thư mục gốc)
 python task1/test_solvers.py
-python task3/test_solvers.py
-```
 
-Run Task 2 unit tests from its directory so its package imports resolve correctly:
-
-```bash
+# Task 2 (chạy từ thư mục task2 để resolve đúng package imports)
 cd task2
 python -m unittest discover -s tests -v
+cd ..
+
+# Task 3 (từ thư mục gốc)
+python task3/test_solvers.py
 ```
